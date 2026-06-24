@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 class Command(ABC):
     @property
     @abstractmethod
-    def get_name() -> str:
+    def get_name(self) -> str:
         """
         Provides the keyword associated with the command.
         
@@ -14,7 +14,7 @@ class Command(ABC):
     
     @property
     @abstractmethod
-    def get_help() -> str:
+    def get_help(self) -> str:
         """
         Provides the help string associated with the command.
 
