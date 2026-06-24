@@ -8,9 +8,9 @@ def _deserialize_row(row) -> Device:
 
     serial_number = int(row["serial_number"])
     device_id = row["device_id"]
-    trail_data_path = row["trail_data_path"]
+    root_cert_path = row["root_cert_path"]
 
-    device = Device(serial_number, device_id, trail_data_path)
+    device = Device(serial_number, device_id, root_cert_path)
 
     return device
 
