@@ -1,8 +1,8 @@
 from abc import ABC, abstractmethod
 
 class Command(ABC):
-    @abstractmethod
     @property
+    @abstractmethod
     def get_name() -> str:
         """
         Provides the keyword associated with the command.
@@ -12,8 +12,8 @@ class Command(ABC):
         """
         pass
     
-    @abstractmethod
     @property
+    @abstractmethod
     def get_help() -> str:
         """
         Provides the help string associated with the command.
