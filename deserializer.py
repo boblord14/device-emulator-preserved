@@ -15,8 +15,8 @@ def _deserialize_row(row) -> Device:
     return device
 
 def deserialize_device(device_id: str, device_file_path : str = "device.csv") -> Device:
-    with open(device_file_path) as csvfile:
-        file_reader = csv.DictReader(device_file_path)
+    with open(device_file_path) as file:
+        file_reader = csv.DictReader(file)
         for row in file_reader:
             if row["device_id"] == device_id:
                 device = _deserialize_row(row)
