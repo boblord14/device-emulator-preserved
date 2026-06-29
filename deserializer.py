@@ -30,3 +30,12 @@ def deserialize_device(device_id: str, device_file_path : str = "device.csv") ->
             if row["device_id"] == device_id:
                 device = _deserialize_row(row)
                 return device
+
+def deserialize_device_names(device_file_path : str = "device.csv"):
+    device_ids = []
+    with open(device_file_path) as file:
+        file_reader = csv.DictReader(file)
+        for row in file_reader:
+            device_ids.append(row["device_id"])
+    
+    return device_ids
