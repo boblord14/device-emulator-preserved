@@ -2,6 +2,15 @@ import csv
 from device import Device
 
 def _deserialize_row(row) -> Device:
+    """
+    Creates a device from a single row of a dictionary containing device information.
+
+    Parameters:
+        row: A row of a dictionary, contains a serial number, a device id, and a path to a root certification.
+    
+    Return:
+        Device: A device object corresponding to the input data.
+    """
     # serial number could not be converted to an integer
     if not row["serial_number"].isdigit():
         return None
