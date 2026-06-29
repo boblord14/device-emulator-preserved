@@ -45,7 +45,7 @@ class Create(Command):
             
 
     def execute(self, command: str) -> bool:
-        if not self.is_valid_syntax():
+        if not self.is_valid_syntax(command):
             return False
         
         arguments = command.split(" ")
