@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 class Command(ABC):
     @staticmethod
     @abstractmethod
-    def get_name(self) -> str:
+    def get_name() -> str:
         """
         Provides the keyword associated with the command.
         
@@ -14,7 +14,7 @@ class Command(ABC):
     
     @staticmethod
     @abstractmethod
-    def get_help(self) -> str:
+    def get_help() -> str:
         """
         Provides the help string associated with the command.
 
@@ -25,6 +25,7 @@ class Command(ABC):
 
     @abstractmethod
     def is_valid_syntax(self, command: str) -> bool:
+        #TODO change bool return to str
         """
         Signifies whether the input string has valid syntax for this command.
 
@@ -38,6 +39,7 @@ class Command(ABC):
 
     @abstractmethod
     def execute(self, command: str) -> bool:
+        #TODO change bool return to str
         """
         Run the command on the provided input string.
 
@@ -48,4 +50,3 @@ class Command(ABC):
             bool: True if the command was successfully executed, False otherwise.
         """
         pass
-
