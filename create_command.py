@@ -21,10 +21,10 @@ class Create(Command):
     def is_valid_syntax(self, command: str) -> bool:
         arguments = command.split(" ")
 
-        if arguments[0] != self.get_name():
+        if arguments[0] != self.get_name:
             return False
         
-        if len(arguments) > 1 and not arguments.isdigit():
+        if len(arguments) > 1 and not arguments[1].isdigit():
             # Provided value for serial number is not an integer
             return False
         
