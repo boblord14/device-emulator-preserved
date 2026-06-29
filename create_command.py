@@ -24,9 +24,13 @@ class Create(Command):
         if arguments[0] != self.get_name:
             return False
         
-        if len(arguments) > 1 and not arguments[1].isdigit():
-            # Provided value for serial number is not an integer
-            return False
+        if len(arguments) > 1:
+            for arg in arguments[1:]:
+                if arg[0] != "-":
+                    if not arg.isdigit():
+                        # Provided value for serial number is not an integer
+                        return False
+                    break
         
         MAX_ARGS = 3
 
