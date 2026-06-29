@@ -19,7 +19,7 @@ class Create(Command):
         " Registration of the device happens during this command."
 
     def is_valid_syntax(self, command: str) -> bool:
-        arguments = command.split(" ")
+        arguments = command.lower().split(" ")
 
         if arguments[0] != self.get_name:
             return False
