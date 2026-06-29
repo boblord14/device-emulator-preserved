@@ -24,7 +24,7 @@ class Command(ABC):
         pass
 
     @abstractmethod
-    def is_valid_syntax(command: str) -> bool:
+    def is_valid_syntax(self, command: str) -> bool:
         """
         Signifies whether the input string has valid syntax for this command.
 
@@ -37,7 +37,7 @@ class Command(ABC):
         pass
 
     @abstractmethod
-    def execute(command: str) -> bool:
+    def execute(self, command: str) -> bool:
         """
         Run the command on the provided input string.
 
