@@ -1,4 +1,11 @@
 from command import Command
+from serializer import serialize_device
+
+def _generate_serial_number():
+    return 0
+
+def _generate_device_id():
+    return "0"
 
 class Create(Command):
     @property
@@ -11,8 +18,50 @@ class Create(Command):
         "\nCreates data for a new device. If no serial number or device name is specified, a unique one is made automatically." \
         " Registration of the device happens during this command."
 
-    def is_valid_syntax(command: str) -> bool:
-        pass
+    def is_valid_syntax(self, command: str) -> bool:
+        arguments = command.split(" ")
 
-    def execute(command: str) -> bool:
-        pass
+        if arguments[0] != self.get_name():
+            return False
+        
+        if len(arguments) > 1 and not arguments.isdigit():
+            # Provided value for serial number is not an integer
+            return False
+        
+        MAX_ARGS = 3
+
+        if len(arguments) > MAX_ARGS:
+            non_option_arguments_count = 0
+
+            for arg in arguments:
+                if arg[0] != "-":
+                    non_option_arguments_count += 1
+
+            if non_option_arguments_count > MAX_ARGS:
+                # More arguments provided than the maximum amount
+                return False
+        
+        return True
+            
+
+    def execute(self, command: str) -> bool:
+        if not self.is_valid_syntax():
+            return False
+        
+        arguments = command.split(" ")
+
+        serial_number = 0
+        if len(arguments) > 1:
+            serial_number = int(arguments[1])
+        else:
+            serial_number = _generate_serial_number()
+        
+        device_id = ""
+        if len(arguments) > 2:
+            device_id = arguments[2]
+        else:
+            device_id = _generate_device_id()
+
+        serial_is_successful = serialize_device(serial_number, device_id, ".")
+
+        return serial_is_successful
