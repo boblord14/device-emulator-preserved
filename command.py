@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 
 class Command(ABC):
-    @property
+    @staticmethod
     @abstractmethod
     def get_name(self) -> str:
         """
@@ -12,7 +12,7 @@ class Command(ABC):
         """
         pass
     
-    @property
+    @staticmethod
     @abstractmethod
     def get_help(self) -> str:
         """

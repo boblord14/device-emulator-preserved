@@ -8,12 +8,12 @@ def _generate_device_id():
     return "0"
 
 class Create(Command):
-    @property
-    def get_name(self) -> str:
+    @staticmethod
+    def get_name() -> str:
         return "create"
     
-    @property
-    def get_help(self) -> str:
+    @staticmethod
+    def get_help() -> str:
         return "create [<serial number>] [<device name>]" \
         "\nCreates data for a new device. If no serial number or device name is specified, a unique one is made automatically." \
         " Registration of the device happens during this command."
@@ -21,7 +21,7 @@ class Create(Command):
     def is_valid_syntax(self, command: str) -> bool:
         arguments = command.lower().split(" ")
 
-        if arguments[0] != self.get_name:
+        if arguments[0] != Create.get_name():
             return False
         
         if len(arguments) > 1:

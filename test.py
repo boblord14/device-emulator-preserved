@@ -4,8 +4,8 @@ import create_command
 class TestDeviceEmulator(unittest.TestCase):
     def test_create_command(self):
         c = create_command.Create()
-        self.assertIsNotNone(c.get_name)
-        self.assertIsNotNone(c.get_help)
+        self.assertIsNotNone(c.get_name())
+        self.assertIsNotNone(c.get_help())
 
         correct_args_strings = ["create", "cReaTe", "create 10", "create 10 a", "create -h 10 a"]
         for args in correct_args_strings:

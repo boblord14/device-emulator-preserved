@@ -1,9 +1,11 @@
 from command import Command
 
 class List(Command):
+    @staticmethod
     def get_name(self) -> str:
         pass
 
+    @staticmethod
     def get_help(self) -> str:
         pass
 
