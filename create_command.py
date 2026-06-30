@@ -1,11 +1,21 @@
 from command import Command
 from serializer import serialize_device
+import random
 
 def _generate_serial_number():
-    return 0
+    MIN_RANGE = 0
+    MAX_RANGE = 9999999999
+    random.seed()
+    return random.randrange(MIN_RANGE, MAX_RANGE)
 
 def _generate_device_id():
-    return "0"
+    MIN_RANGE = 0
+    MAX_RANGE = 9999999999
+    random.seed()
+    number = random.randrange(MIN_RANGE, MAX_RANGE)
+
+    # pad the given number with 0s so it's always 10 characters long
+    return f"{number:010d}"
 
 class Create(Command):
     @staticmethod
