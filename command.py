@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from argument import Argument
 
 class Command(ABC):
     @staticmethod
@@ -21,6 +22,11 @@ class Command(ABC):
         Returns:
             str: The command's help string.
         """
+        pass
+
+    @staticmethod
+    @abstractmethod
+    def get_arguments():
         pass
 
     @abstractmethod

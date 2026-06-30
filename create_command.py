@@ -1,5 +1,6 @@
 from command import Command
 from serializer import serialize_device
+from argument import Argument
 import random
 
 def _generate_serial_number():
@@ -27,6 +28,13 @@ class Create(Command):
         return "create [<serial number>] [<device name>]" \
         "\nCreates data for a new device. If no serial number or device name is specified, a unique one is made automatically." \
         " Registration of the device happens during this command."
+    
+    @staticmethod
+    def get_arguments():
+        arg1 = Argument("serial number", nargs='?')
+        arg2 = Argument("device id", nargs='?')
+
+        return [arg1, arg2]
 
     def is_valid_syntax(self, command: str) -> bool:
         arguments = command.lower().split(" ")
@@ -58,22 +66,13 @@ class Create(Command):
         return True
             
 
-    def execute(self, command: str) -> str:
-        if not self.is_valid_syntax(command):
-            raise Exception("Invalid syntax")
-        
-        arguments = command.split(" ")
-
-        serial_number = 0
-        if len(arguments) > 1:
-            serial_number = int(arguments[1])
-        else:
+    def execute(self, args: dict) -> str:
+        serial_number = args["serial number"]
+        if serial_number == None:
             serial_number = _generate_serial_number()
         
-        device_id = ""
-        if len(arguments) > 2:
-            device_id = arguments[2]
-        else:
+        device_id = args["device id"]
+        if device_id == None:
             device_id = _generate_device_id()
 
         serial_is_successful = serialize_device(serial_number, device_id, ".")
