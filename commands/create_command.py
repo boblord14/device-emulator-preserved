@@ -1,6 +1,6 @@
 from commands.command import Command
 from serialization.serializer import serialize_device
-from argument import Argument
+from commands.argument import Argument
 import random
 
 def _generate_serial_number():

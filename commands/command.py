@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from argument import Argument
 
 class Command(ABC):
     @staticmethod
