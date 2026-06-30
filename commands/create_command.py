@@ -31,8 +31,7 @@ class Create(Command):
     
     @staticmethod
     def get_arguments():
-    # TODO reimplement type checking for serial number
-        arg1 = Argument("serial number", nargs='?')
+        arg1 = Argument("serial number", nargs='?', argtype=int)
         arg2 = Argument("device id", nargs='?')
 
         return [arg1, arg2]

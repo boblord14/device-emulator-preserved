@@ -18,7 +18,7 @@ def _create_command_parser(subparsers, command: Command):
         return parser
 
     for arg in arguments:
-        parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default)
+        parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type)
     
     return parser
 
