@@ -1,5 +1,6 @@
 import unittest
 import create_command
+import list_command
 import os
 
 class TestDeviceEmulator(unittest.TestCase):
@@ -36,3 +37,21 @@ class TestDeviceEmulator(unittest.TestCase):
 
         self.assertTrue(c.execute("create 1 device0"))
         self.assertTrue(os.path.exists(DEVICE_PATH))
+    
+    def test_list_command(self):
+        DEVICE_PATH = "device.csv"
+        if os.path.exists(DEVICE_PATH):
+            os.remove(DEVICE_PATH)
+
+        c = list_command.List()
+        # Test get_name
+        self.assertIsNotNone(c.get_name())
+        # Test get_help
+        self.assertIsNotNone(c.get_help())
+
+        with self.assertRaises(Exception):
+            c.execute("list")
+        
+        create_command.Create().execute("create 0 0")
+
+        self.assertIsNotNone(c.execute("list"))
