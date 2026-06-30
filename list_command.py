@@ -15,7 +15,12 @@ class List(Command):
         return None
 
     def execute(self, args: dict) -> str:
-        device_names = deserialize_device_names()
+        FILEPATH = "device.csv"
+        try:
+            device_names = deserialize_device_names(FILEPATH)
+        except FileNotFoundError as e:
+            return f"No devices found. Try using the create command to create one. (Missing device file at \'{FILEPATH}\')"
+        
         LINE = "-" * 10
         devices_str = "\n".join(device_names)
         return f"  Devices\n{LINE}\n{devices_str}"
