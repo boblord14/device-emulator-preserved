@@ -14,5 +14,5 @@ class List(Command):
         pass
 
     def execute(self, command: str) -> str:
-        #TODO add formatting
-        return deserialize_device_names()
+        device_names = deserialize_device_names()
+        return f"  Devices\n{"-" * 10}\n{"\n".join(device_names)}"
