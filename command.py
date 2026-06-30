@@ -30,20 +30,6 @@ class Command(ABC):
         pass
 
     @abstractmethod
-    def is_valid_syntax(self, command: str) -> bool:
-        #TODO change bool return to str
-        """
-        Signifies whether the input string has valid syntax for this command.
-
-        Args:
-            command (str): The input string to be validated.
-
-        Returns:
-            bool: True if the syntax is valid, False otherwise.
-        """
-        pass
-
-    @abstractmethod
     def execute(self, command: str) -> str:
         """
         Run the command on the provided input string.

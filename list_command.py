@@ -14,9 +14,6 @@ class List(Command):
     def get_arguments():
         return None
 
-    def is_valid_syntax(self, command: str) -> bool:
-        return True
-
     def execute(self, args: dict) -> str:
         device_names = deserialize_device_names()
         return f"  Devices\n{"-" * 10}\n{"\n".join(device_names)}"

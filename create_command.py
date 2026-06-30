@@ -36,36 +36,6 @@ class Create(Command):
 
         return [arg1, arg2]
 
-    def is_valid_syntax(self, command: str) -> bool:
-        arguments = command.lower().split(" ")
-
-        if arguments[0] != Create.get_name():
-            return False
-        
-        if len(arguments) > 1:
-            for arg in arguments[1:]:
-                if arg[0] != "-":
-                    if not arg.isdigit():
-                        # Provided value for serial number is not an integer
-                        return False
-                    break
-        
-        MAX_ARGS = 3
-
-        if len(arguments) > MAX_ARGS:
-            non_option_arguments_count = 0
-
-            for arg in arguments:
-                if arg[0] != "-":
-                    non_option_arguments_count += 1
-
-            if non_option_arguments_count > MAX_ARGS:
-                # More arguments provided than the maximum amount
-                return False
-        
-        return True
-            
-
     def execute(self, args: dict) -> str:
         serial_number = args["serial number"]
         if serial_number == None:
