@@ -38,8 +38,7 @@ class Command(ABC):
         pass
 
     @abstractmethod
-    def execute(self, command: str) -> bool:
-        #TODO change bool return to str
+    def execute(self, command: str) -> str:
         """
         Run the command on the provided input string.
 

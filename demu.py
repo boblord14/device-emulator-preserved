@@ -7,4 +7,4 @@ if __name__ == "__main__":
     arguments = sys.argv
     if len(arguments) > 1:
         command = " ".join(arguments[1:]) # only to work with current implementation, WILL BE CHANGED
-        process_command(command)
+        print(process_command(command))

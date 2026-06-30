@@ -13,7 +13,6 @@ class List(Command):
     def is_valid_syntax(self, command: str) -> bool:
         pass
 
-    def execute(self, command: str) -> bool:
+    def execute(self, command: str) -> str:
         #TODO add formatting
-        print(deserialize_device_names())
-        return True
+        return deserialize_device_names()

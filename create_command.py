@@ -48,9 +48,9 @@ class Create(Command):
         return True
             
 
-    def execute(self, command: str) -> bool:
+    def execute(self, command: str) -> str:
         if not self.is_valid_syntax(command):
-            return False
+            raise Exception("Invalid syntax")
         
         arguments = command.split(" ")
 
@@ -68,4 +68,4 @@ class Create(Command):
 
         serial_is_successful = serialize_device(serial_number, device_id, ".")
 
-        return serial_is_successful
+        return f"Created device {device_id}"

@@ -3,6 +3,7 @@ import create_command
 import os
 
 class TestDeviceEmulator(unittest.TestCase):
+    #TODO increase coverage
     def test_create_command_syntax(self):
         c = create_command.Create()
         # Test get_name
@@ -28,7 +29,8 @@ class TestDeviceEmulator(unittest.TestCase):
         
         incorrect_args_strings = ["create a", "create a a", "create 10 a b", "create -h 1 2 3"]
         for args in incorrect_args_strings:
-            self.assertFalse(c.execute(args))
+            with self.assertRaises(Exception):
+                c.execute(args)
         
         self.assertFalse(os.path.exists(DEVICE_PATH))
 
