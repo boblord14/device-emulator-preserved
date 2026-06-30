@@ -1,5 +1,5 @@
 from command import Command
-from deserializer import deserialize_device_names
+from deserializer import deserialize_device_names, header_is_valid
 
 class List(Command):
     @staticmethod
@@ -17,6 +17,8 @@ class List(Command):
     def execute(self, args: dict) -> str:
         FILEPATH = "device.csv"
         try:
+            if not header_is_valid(FILEPATH):
+                return "Incorrectly formatted device file. Delete it and make a new one with the create command."
             device_names = deserialize_device_names(FILEPATH)
         except FileNotFoundError as e:
             return f"No devices found. Try using the create command to create one. (Missing device file at \'{FILEPATH}\')"

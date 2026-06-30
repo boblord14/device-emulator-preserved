@@ -1,6 +1,13 @@
 import csv
 from device import Device
 
+def header_is_valid(device_file_path: str = "device.csv") -> bool:
+    expected_fieldnames = ["serial_number", "device_id", "cert_path"]
+    with open(device_file_path) as file:
+        file_reader = csv.DictReader(file)
+        fieldnames = file_reader.fieldnames
+    return expected_fieldnames == fieldnames
+
 def _deserialize_row(row) -> Device:
     """
     Creates a device from a single row of a dictionary containing device information.
