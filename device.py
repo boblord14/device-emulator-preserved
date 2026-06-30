@@ -1,4 +1,4 @@
-from serializer import serialize_device
+from serialization.serializer import serialize_device
 class Device:
     def  __init__(self, serial_number: int, device_id: str, cert_path: str):
         self.serial_number: int = serial_number

@@ -1,5 +1,5 @@
-from command import Command
-from deserializer import deserialize_device_names, header_is_valid
+from commands.command import Command
+from serialization.deserializer import deserialize_device_names, header_is_valid
 
 class List(Command):
     @staticmethod

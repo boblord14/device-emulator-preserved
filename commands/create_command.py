@@ -1,5 +1,5 @@
-from command import Command
-from serializer import serialize_device
+from commands.command import Command
+from serialization.serializer import serialize_device
 from argument import Argument
 import random
 
