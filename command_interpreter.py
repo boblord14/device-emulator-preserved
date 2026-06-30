@@ -10,7 +10,7 @@ def list_commands():
     command_names = [command.get_name() for command in COMMANDS]
     return command_names
 
-def _create_command_parser(subparsers: argparse._SubParserActions[argparse.ActionParser], command: Command):
+def _create_command_parser(subparsers, command: Command):
     parser = subparsers.add_parser(command.get_name(), help=command.get_help())
     arguments = command.get_arguments()
 
@@ -22,7 +22,7 @@ def _create_command_parser(subparsers: argparse._SubParserActions[argparse.Actio
     
     return parser
 
-def create_all_command_parsers(subparsers: argparse._SubParserActions[argparse.ActionParser]):
+def create_all_command_parsers(subparsers):
     parser = [_create_command_parser(subparsers, command) for command in COMMANDS]
     return parser
 

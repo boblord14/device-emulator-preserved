@@ -16,4 +16,6 @@ class List(Command):
 
     def execute(self, args: dict) -> str:
         device_names = deserialize_device_names()
-        return f"  Devices\n{"-" * 10}\n{"\n".join(device_names)}"
+        LINE = "-" * 10
+        devices_str = '\n'.join(device_names)
+        return f"  Devices\n{LINE}\n{devices_str}"
