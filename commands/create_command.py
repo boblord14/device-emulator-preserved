@@ -26,8 +26,8 @@ class Create(Command):
     @staticmethod
     def get_help() -> str:
         return "create [<serial number>] [<device name>]" \
-        "\nCreates data for a new device in `device.csv`. " \
-        "If `device.csv` does not exist, it will be automatically " \
+        "\nCreates data for a new device in \'device.csv\'. " \
+        "If \'device.csv\' does not exist, it will be automatically " \
         "created and populated with the appropriate header. " \
         "If no serial number or device name is specified, a 10 digit one is made randomly. " \
         "Device registration is not currently implemented but it will take place during this command."
