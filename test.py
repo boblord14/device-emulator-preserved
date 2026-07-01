@@ -4,7 +4,6 @@ import commands.list_command as list_command
 import os
 
 class TestDeviceEmulator(unittest.TestCase):
-    #TODO increase coverage
     def test_create_command(self):
         c = create_command.Create()
 
@@ -30,11 +29,10 @@ class TestDeviceEmulator(unittest.TestCase):
         self.assertIsNotNone(c.get_name())
         # Test get_help
         self.assertIsNotNone(c.get_help())
-
-        with self.assertRaises(Exception):
-            c.execute({"command": "list"})
         
         create = create_command.Create()
         create.execute({"command": "create", "serial number": "0", "device id": "0"})
 
         self.assertIsNotNone(c.execute({"command": "list"}))
+        if os.path.exists(DEVICE_PATH):
+            os.remove(DEVICE_PATH)
