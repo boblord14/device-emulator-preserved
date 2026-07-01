@@ -2,8 +2,6 @@ from commands.command import Command
 from commands.create_command import Create
 from commands.list_command import List
 
-import argparse
-
 COMMANDS = [Create, List]
 
 def list_commands():
