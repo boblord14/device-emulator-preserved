@@ -26,17 +26,24 @@ class Command(ABC):
     @staticmethod
     @abstractmethod
     def get_arguments():
+        """
+        Gets the arguments for the given command to be used in creation of the parser.
+
+        Returns:
+            Argument[]: A list of arguments the command uses when it is called.
+        """
         pass
 
     @abstractmethod
-    def execute(self, command: str) -> str:
+    def execute(self, args: dict) -> str:
         """
         Run the command on the provided input string.
 
         Args:
-            command (str): The input string for which the command should run using
+            args (dict[str, str]): A dictionary of the command's arguments as keys and
+                                   the values entered by the user as the dictionary values.
 
         Returns:
-            bool: True if the command was successfully executed, False otherwise.
+            str: Appropriate message response associated with execution of the command.
         """
         pass

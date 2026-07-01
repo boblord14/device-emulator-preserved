@@ -3,13 +3,25 @@ from serialization.serializer import serialize_device
 from commands.argument import Argument
 import random
 
-def _generate_serial_number():
+def _generate_serial_number() -> int:
+    """
+    Generates a random 10 digit integer to be used as a serial number.
+
+    Returns:
+        int: 10 digit number between 0 and 9999999999.
+    """
     MIN_RANGE = 0
     MAX_RANGE = 9999999999
     random.seed()
     return random.randrange(MIN_RANGE, MAX_RANGE)
 
-def _generate_device_id():
+def _generate_device_id() -> str:
+    """
+    Generates a string using a random 10 digit integer to be used as a device id.
+
+    Returns:
+        str: 10 character string of numbers between 0000000000 and 9999999999.
+    """
     MIN_RANGE = 0
     MAX_RANGE = 9999999999
     random.seed()
