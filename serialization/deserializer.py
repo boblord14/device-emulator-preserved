@@ -2,6 +2,15 @@ import csv
 from device import Device
 
 def header_is_valid(device_file_path: str = "device.csv") -> bool:
+    """
+    Compares the header in the given csv file against the ones expected for deserialization and returns if it is valid.
+
+    Parameters:
+        device_file_path: The path to the csv file to be checked.
+
+    Return:
+        bool: True if the header matches expectations, False otherwise.
+    """
     expected_fieldnames = ["serial_number", "device_name", "cert_path"]
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
@@ -31,6 +40,16 @@ def _deserialize_row(row) -> Device:
     return device
 
 def deserialize_device(device_name: str, device_file_path : str = "device.csv") -> Device:
+    """
+    Deserializes the device with the given name at the given CSV file.
+
+    Parameters:
+        device_name: The name of the device that should be deserialized.
+        device_file_path: The path to the CSV file the device should be deserialized from.
+    
+    Return:
+        Device: A device object corresponding to the data for a device with the given name.
+    """
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
         for row in file_reader:
@@ -39,6 +58,15 @@ def deserialize_device(device_name: str, device_file_path : str = "device.csv") 
                 return device
 
 def deserialize_device_names(device_file_path : str = "device.csv"):
+    """
+    Provides a list of all device names stored at the given CSV file.
+
+    Parameters:
+        device_file_path: The path of the CSV file to pull the names from.
+    
+    Return:
+        str[]: An array of strings containing all the device names.
+    """
     device_names = []
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
