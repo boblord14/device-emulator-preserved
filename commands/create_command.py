@@ -15,9 +15,9 @@ def _generate_serial_number() -> int:
     random.seed()
     return random.randrange(MIN_RANGE, MAX_RANGE)
 
-def _generate_device_id() -> str:
+def _generate_device_name() -> str:
     """
-    Generates a string using a random 10 digit integer to be used as a device id.
+    Generates a string using a random 10 digit integer to be used as a device name.
 
     Returns:
         str: 10 character string of numbers between 0000000000 and 9999999999.
@@ -47,7 +47,7 @@ class Create(Command):
     @staticmethod
     def get_arguments():
         arg1 = Argument("serial number", nargs='?', argtype=int)
-        arg2 = Argument("device id", nargs='?')
+        arg2 = Argument("device name", nargs='?')
 
         return [arg1, arg2]
 
@@ -56,10 +56,10 @@ class Create(Command):
         if serial_number == None:
             serial_number = _generate_serial_number()
         
-        device_id = args["device id"]
-        if device_id == None:
-            device_id = _generate_device_id()
+        device_name = args["device name"]
+        if device_name == None:
+            device_name = _generate_device_name()
 
-        serial_is_successful = serialize_device(serial_number, device_id, ".")
+        serial_is_successful = serialize_device(serial_number, device_name, ".")
 
-        return f"Created device {device_id}"
+        return f"Created device {device_name}"
