@@ -14,5 +14,8 @@ Creates data for a new device in `device.csv`. If `device.csv` does not exist, i
 If the headers of `device.csv` are changed in future updates you will have to delete `device.csv` and create a new one by running this command or update the header and each device manually.
 ### list
 Returns a list of all devices stored in `device.csv`. Will not work if `device.csv` does not exist.
+## Required Modules
+### Cryptography
+Used to encrypt TLS communication.
 ## Unit Testing
 Unit tests are done in the python unittest module. In order to run unit tests for this program run `py -m unittest` or `python -m unittest`.
