@@ -44,14 +44,17 @@ def register_device(device: Device):
     csr = generate_csr(device)
 
     result = requests.post(
-        f"{CA_URL}/register_device",
+        f"{CA_URL}",
         json=csr,
         verify=DEFAULT_ROOT_CERT_PATH
     )
 
     return result
 
-# temp remove later
+# temp, remove later
 if __name__=="__main__":
     device = Device(3981528651, "3825498829", ".")
-    print(register_device(device))
+    response = register_device(device)
+    
+    print(response.status_code)
+    print(response.json())
