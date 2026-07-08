@@ -43,13 +43,13 @@ def generate_csr(device: Device):
 def register_device(device: Device):
     csr = generate_csr(device)
 
-    result = requests.post(
-        f"{CA_URL}",
+    response = requests.post(
+        f"{CA_URL}/register_device",
         json=csr,
         verify=DEFAULT_ROOT_CERT_PATH
     )
 
-    return result
+    return response
 
 # temp, remove later
 if __name__=="__main__":
