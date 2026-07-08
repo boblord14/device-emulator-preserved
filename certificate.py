@@ -9,10 +9,10 @@ import requests
 import hmac
 import hashlib
 
-DEFAULT_ROOT_CERT_PATH = "certs/root_ca.cert"
+DEFAULT_ROOT_CERT_PATH = "certs/device_aws_root_cert.pem"
 #TODO make CA_URL configurable
 # Certificate Authority URL
-CA_URL = "registration-api-tst.trailcount.io"
+CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage" #"registration-api-tst.trailcount.io"
 
 def generate_csr(device: Device):
     private_key = ec.generate_private_key(ec.SECP256R1()) # generate private key
@@ -25,11 +25,11 @@ def generate_csr(device: Device):
         )
     )
 
-    csr_pem = csr.public_bytes(serialization.Encoding.pem).decode()
+    csr_pem = csr.public_bytes(serialization.Encoding.PEM).decode()
 
     timestamp = get_time()
     plaintext = f"{device.device_name}:{timestamp}:{csr_pem}".encode()
-    valid_hmac = hmac.new(device.serial_number.encode(), plaintext, hashlib.sha512).hexdigest()
+    valid_hmac = hmac.new(str(device.serial_number).encode(), plaintext, hashlib.sha512).hexdigest()
 
     return {
         "body": json.dumps({
@@ -43,9 +43,15 @@ def generate_csr(device: Device):
 def register_device(device: Device):
     csr = generate_csr(device)
 
-    requests.post(
+    result = requests.post(
         f"{CA_URL}/register_device",
         json=csr,
         verify=DEFAULT_ROOT_CERT_PATH
     )
 
+    return result
+
+# temp remove later
+if __name__=="__main__":
+    device = Device(3981528651, "3825498829", ".")
+    print(register_device(device))
