@@ -1,5 +1,7 @@
 import csv
 # serialization will use CSVs for now
+from tempfile import NamedTemporaryFile
+from shutil import copyfile
 
 def _is_file_empty(device_file_path) -> bool:
     """
@@ -43,3 +45,26 @@ def serialize_device(serial_number : int, device_name : str, cert_path : str, de
         file_writer.writerow(device_data)
     
     return True
+
+def serialize_cert(cert, cert_file_path: str):
+    with open(cert_file_path, "w") as file:
+        file.write(cert)
+    
+    return True
+
+def update_device_cert(device_name: str, cert_file_path: str, device_file_path : str = "device.csv"):
+    with open(device_file_path) as file, NamedTemporaryFile("w", delete_on_close=False, newline="") as tempfile:
+        fieldnames = ["serial_number", "device_name", "cert_path"]
+
+        file_reader = csv.DictReader(file)
+        file_writer = csv.DictWriter(tempfile, fieldnames=fieldnames)
+
+        file_writer.writeheader()
+        for row in file_reader:
+            if row["device_name"] == device_name:
+                row["cert_path"] = cert_file_path
+            
+            device_data = {"serial_number": row["serial_number"], "device_name": row["device_name"], "cert_path": row["cert_path"]}
+            file_writer.writerow(device_data)
+        tempfile.close()
+        copyfile(tempfile.name, device_file_path)

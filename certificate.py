@@ -10,9 +10,6 @@ import hmac
 import hashlib
 
 DEFAULT_ROOT_CERT_PATH = "certs/device_aws_root_cert.pem"
-#TODO make CA_URL configurable
-# Certificate Authority URL
-CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage" #"registration-api-tst.trailcount.io"
 
 def generate_csr(device: Device):
     private_key = ec.generate_private_key(ec.SECP256R1()) # generate private key
@@ -41,6 +38,9 @@ def generate_csr(device: Device):
     }
 
 def register_device(device: Device):
+    #TODO make CA_URL configurable
+    # Certificate Authority URL
+    CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage" #"registration-api-tst.trailcount.io"
     csr = generate_csr(device)
 
     response = requests.post(
@@ -50,6 +50,39 @@ def register_device(device: Device):
     )
 
     return response
+
+def renew_device(device: Device):
+    CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage"
+    
+    response = requests.put(
+        f"{CA_URL}/renew",
+        json = {
+            "body": json.dumps({"device_name": device.device_name})
+        },
+        verify = DEFAULT_ROOT_CERT_PATH,
+        cert = device.cert_path
+    )
+
+    return response
+
+def upload_trail_data(device: Device, traildata):
+    CA_URL = "https://gd2hkr8hy9.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_api_stage"
+    
+    upload_request = {
+    "body": json.dumps({
+        "device_name": device.device_name,
+        "battery": traildata.battery,
+        "data": [{traildata.timestamp_count}],
+        "firmware_version": traildata.version
+        })
+    }
+
+    response = requests.put(
+        f"{CA_URL}/devices",
+        json = upload_request,
+        verify = DEFAULT_ROOT_CERT_PATH,
+        cert = device.cert_path
+    )
 
 # temp, remove later
 if __name__=="__main__":
