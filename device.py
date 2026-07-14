@@ -9,7 +9,8 @@ class Device:
         serialize_device(self.serial_number, self.device_name, self.cert_path)
     
     def update_cert(self, cert):
-        cert_path = f"devices/{self.device_name}.pem"
-        if serialize_cert(cert, cert_path):
+        cert_path = f"certs/{self.device_name}.pem"
+        cert_is_serialized = serialize_cert(cert, cert_path)
+        if cert_is_serialized:
             self.cert_path = cert_path
-            update_device_cert(cert, cert_path)
+            update_device_cert(self.device_name, cert_path)

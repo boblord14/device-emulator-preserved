@@ -53,6 +53,7 @@ def serialize_cert(cert, cert_file_path: str):
     return True
 
 def update_device_cert(device_name: str, cert_file_path: str, device_file_path : str = "device.csv"):
+    device_found = False
     with open(device_file_path) as file, NamedTemporaryFile("w", delete_on_close=False, newline="") as tempfile:
         fieldnames = ["serial_number", "device_name", "cert_path"]
 
@@ -63,8 +64,12 @@ def update_device_cert(device_name: str, cert_file_path: str, device_file_path :
         for row in file_reader:
             if row["device_name"] == device_name:
                 row["cert_path"] = cert_file_path
+                device_found = True
             
             device_data = {"serial_number": row["serial_number"], "device_name": row["device_name"], "cert_path": row["cert_path"]}
             file_writer.writerow(device_data)
         tempfile.close()
         copyfile(tempfile.name, device_file_path)
+    
+    if not device_found:
+        FileNotFoundError(f"Could not find device named \'{device_name}\' in device file \'{device_file_path}\'")
