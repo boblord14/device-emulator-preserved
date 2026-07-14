@@ -64,16 +64,18 @@ def renew_device(device: Device):
     return response
 
 def upload_trail_data(device: Device, traildata):
-    CA_URL = "https://gd2hkr8hy9.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_api_stage"
+    CA_URL = "https://device-api-tst.trailcount.io"
     
     upload_request = {
     "body": json.dumps({
         "device_name": device.device_name,
-        "battery": traildata.battery,
-        "data": [{traildata.timestamp_count}],
-        "firmware_version": traildata.version
+        "battery": traildata["battery"],
+        "data": traildata["timestamp_count"],
+        "firmware_version": traildata["firmware_version"]
         })
     }
+
+    print(upload_request)
 
     response = requests.put(
         f"{CA_URL}/devices",
@@ -81,6 +83,10 @@ def upload_trail_data(device: Device, traildata):
         verify = DEFAULT_ROOT_CERT_PATH,
         cert = device.cert_path
     )
+    print(response)
+    print(response.status_code)
+    print(response.headers)
+    print(response.json())
 
 # temp, remove later
 if __name__=="__main__":

@@ -1,8 +1,9 @@
 from commands.command import Command
 from commands.create_command import Create
 from commands.list_command import List
+from commands.upload import Upload
 
-COMMANDS = [Create, List]
+COMMANDS = [Create, List, Upload]
 
 def list_commands():
     command_names = [command.get_name() for command in COMMANDS]
