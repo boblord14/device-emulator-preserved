@@ -29,18 +29,16 @@ def generate_csr(device: Device):
     valid_hmac = hmac.new(str(device.serial_number).encode(), plaintext, hashlib.sha512).hexdigest()
 
     return {
-        "body": json.dumps({
             "device_name": device.device_name,
             "timestamp": timestamp,
             "csr": csr_pem,
             "hmac": valid_hmac
-        })
     }
 
 def register_device(device: Device):
     #TODO make CA_URL configurable
     # Certificate Authority URL
-    CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage" #"registration-api-tst.trailcount.io"
+    CA_URL = "https://registration-api-tst.trailcount.io"
     csr = generate_csr(device)
 
     response = requests.post(
@@ -52,7 +50,7 @@ def register_device(device: Device):
     return response
 
 def renew_device(device: Device):
-    CA_URL = "https://j1zdd2h584.execute-api.us-east-1.amazonaws.com/tst_trailcount_device_registration_api_stage"
+    CA_URL = "https://registration-api-tst.trailcount.io"
     
     response = requests.put(
         f"{CA_URL}/renew",
@@ -86,8 +84,11 @@ def upload_trail_data(device: Device, traildata):
 
 # temp, remove later
 if __name__=="__main__":
-    device = Device(3981528651, "3825498829", ".")
+    device = Device(4134785803, "5589120804", ".")
+
     response = register_device(device)
-    
+
+    print(response)
     print(response.status_code)
+    print(response.headers)
     print(response.json())
