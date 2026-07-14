@@ -1,6 +1,8 @@
 from commands.command import Command
 from serialization.serializer import serialize_device
 from commands.argument import Argument
+from device import Device
+from certificate import register_device
 import random
 
 def _generate_serial_number() -> int:
@@ -62,4 +64,14 @@ class Create(Command):
 
         serial_is_successful = serialize_device(serial_number, device_name, ".")
 
-        return f"Created device {device_name}"
+        if serial_is_successful:
+            device = Device(serial_number, device_name, ".")
+            response = register_device(device)
+
+            if response.ok:
+                cert = response["certificate"]
+                device.update_cert(cert)
+            else:
+                response.raise_for_status()
+
+        return f"Created and registered device {device_name}"
