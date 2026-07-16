@@ -73,3 +73,7 @@ def update_device_cert(device_name: str, cert_file_path: str, device_file_path :
     
     if not device_found:
         FileNotFoundError(f"Could not find device named \'{device_name}\' in device file \'{device_file_path}\'")
+
+def serialize_private_key(cert_file_path: str, private_key):
+    with open(cert_file_path, "ab") as file:
+        file.write(private_key)

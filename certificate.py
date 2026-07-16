@@ -8,11 +8,11 @@ import json
 import requests
 import hmac
 import hashlib
+import serialization.serializer as ser
 
 DEFAULT_ROOT_CERT_PATH = "certs/device_aws_root_cert.pem"
 
-def generate_csr(device: Device):
-    private_key = ec.generate_private_key(ec.SECP256R1()) # generate private key
+def generate_csr(device: Device, private_key):
     csr = (
         x509.CertificateSigningRequestBuilder()
             .subject_name(x509.Name([
@@ -35,11 +35,11 @@ def generate_csr(device: Device):
             "hmac": valid_hmac
     }
 
-def register_device(device: Device):
+def register_device(device: Device, private_key):
     #TODO make CA_URL configurable
     # Certificate Authority URL
     CA_URL = "https://registration-api-tst.trailcount.io"
-    csr = generate_csr(device)
+    csr = generate_csr(device, private_key)
 
     response = requests.post(
         f"{CA_URL}/register_device",
@@ -67,12 +67,13 @@ def upload_trail_data(device: Device, traildata):
     CA_URL = "https://device-api-tst.trailcount.io"
     
     upload_request = {
-    "body": json.dumps({
-        "device_name": device.device_name,
+        "name": device.device_name,
         "battery": traildata["battery"],
         "data": traildata["timestamp_count"],
-        "firmware_version": traildata["firmware_version"]
-        })
+        "firmware_version": traildata["firmware_version"],
+        "rssi": trail_data["rssi"],
+        "rsrp": trail_data["rsrp"],
+        "rsrq": trail_data["rsrq"]
     }
 
     print(upload_request)
@@ -90,11 +91,31 @@ def upload_trail_data(device: Device, traildata):
 
 # temp, remove later
 if __name__=="__main__":
-    device = Device(4134785803, "5589120804", ".")
+    device = Device(8650321962, "2749454166", "certs/2749454166.pem")
 
-    response = register_device(device)
+    timestamp = get_time()
+    count = [{(timestamp-100): 50}, {(timestamp-50): 23}]
+    trail_data = {
+        "timestamp": timestamp,
+        "battery": 99,
+        "timestamp_count": count,
+        "firmware_version": "",
+        "rssi": -61,
+        "rsrp": -97,
+        "rsrq": -7
+    }
+    upload_trail_data(device, trail_data)
 
-    print(response)
-    print(response.status_code)
-    print(response.headers)
-    print(response.json())
+    # private_key = ec.generate_private_key(ec.SECP256R1())
+    # response = register_device(device, private_key)
+
+    # print(response)
+    # print(response.status_code)
+    # print(response.headers)
+    # print(response.json())
+
+    # if response.ok:
+    #     cert_file_path = f"certs/{device.device_name}.pem"
+    #     ser.serialize_cert(response.json()["certificate"], cert_file_path)
+    #     key_dump = private_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+    #     ser.serialize_private_key(cert_file_path, key_dump)

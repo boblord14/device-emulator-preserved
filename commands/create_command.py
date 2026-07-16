@@ -1,9 +1,11 @@
 from commands.command import Command
-from serialization.serializer import serialize_device
+from serialization.serializer import serialize_device, serialize_cert, serialize_private_key
 from commands.argument import Argument
 from device import Device
 from certificate import register_device
 import random
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives import serialization
 
 def _generate_serial_number() -> int:
     """
@@ -66,11 +68,15 @@ class Create(Command):
 
         if serial_is_successful:
             device = Device(serial_number, device_name, ".")
-            response = register_device(device)
+            private_key = ec.generate_private_key(ec.SECP256R1())
+            response = register_device(device, private_key)
 
             if response.ok:
-                cert = response["certificate"]
+                cert = response.json()["certificate"]
                 device.update_cert(cert)
+
+                key_dump = private_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+                serialize_private_key(device.cert_path, key_dump)
             else:
                 response.raise_for_status()
 
