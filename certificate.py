@@ -52,10 +52,10 @@ def register_device(device: Device, private_key):
 def renew_device(device: Device):
     CA_URL = "https://registration-api-tst.trailcount.io"
     
-    response = requests.put(
+    response = requests.post(
         f"{CA_URL}/renew",
         json = {
-            "body": json.dumps({"device_name": device.device_name})
+            "device_name": device.device_name
         },
         verify = DEFAULT_ROOT_CERT_PATH,
         cert = device.cert_path
@@ -63,14 +63,14 @@ def renew_device(device: Device):
 
     return response
 
-def upload_trail_data(device: Device, traildata):
-    CA_URL = "https://device-api-mtls.trailcount.io"
+def upload_trail_data(device: Device, trail_data):
+    CA_URL = "https://mtls.trailcount.io"
     
     upload_request = {
         "name": device.device_name,
-        "battery": traildata["battery"],
-        "data": traildata["timestamp_count"],
-        "firmware_version": traildata["firmware_version"],
+        "battery": trail_data["battery"],
+        "data": trail_data["timestamp_count"],
+        "firmware_version": trail_data["firmware_version"],
         "rssi": trail_data["rssi"],
         "rsrp": trail_data["rsrp"],
         "rsrq": trail_data["rsrq"]
@@ -87,7 +87,10 @@ def upload_trail_data(device: Device, traildata):
     print(response)
     print(response.status_code)
     print(response.headers)
-    print(response.json())
+    try:
+        print(response.json())
+    except ValueError as e:
+        print(e)
 
 # temp, remove later
 if __name__=="__main__":
