@@ -64,7 +64,7 @@ def renew_device(device: Device):
     return response
 
 def upload_trail_data(device: Device, traildata):
-    CA_URL = "https://device-api-tst.trailcount.io"
+    CA_URL = "https://device-api-mtls.trailcount.io"
     
     upload_request = {
         "name": device.device_name,
@@ -99,7 +99,7 @@ if __name__=="__main__":
         "timestamp": timestamp,
         "battery": 99,
         "timestamp_count": count,
-        "firmware_version": "",
+        "firmware_version": "1.0.0",
         "rssi": -61,
         "rsrp": -97,
         "rsrq": -7
