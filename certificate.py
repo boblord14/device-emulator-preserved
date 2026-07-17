@@ -50,7 +50,7 @@ def register_device(device: Device, private_key):
     return response
 
 def renew_device(device: Device):
-    CA_URL = "https://registration-api-mtls.trailcount.io"
+    CA_URL = "https://device-api-mtls.trailcount.io"
     
     response = requests.post(
         f"{CA_URL}/renew",
@@ -95,6 +95,11 @@ def upload_trail_data(device: Device, trail_data):
 # temp, remove later
 if __name__=="__main__":
     device = Device(987654321, "mtls-device0001", "certs/mtls-device0001.pem")
+    # response = renew_device(device)
+    # print(response)
+    # print(response.status_code)
+    # print(response.headers)
+    # print(response.json())
 
     timestamp = get_time()
     count = [{"timestamp": (timestamp-100), "count": 50}, {"timestamp": (timestamp-50), "count": 23}]
