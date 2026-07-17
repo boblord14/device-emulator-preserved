@@ -38,7 +38,7 @@ def generate_csr(device: Device, private_key):
 def register_device(device: Device, private_key):
     #TODO make CA_URL configurable
     # Certificate Authority URL
-    CA_URL = "https://registration-api-tst.trailcount.io"
+    CA_URL = "https://registration-api-mtls.trailcount.io"
     csr = generate_csr(device, private_key)
 
     response = requests.post(
@@ -50,7 +50,7 @@ def register_device(device: Device, private_key):
     return response
 
 def renew_device(device: Device):
-    CA_URL = "https://registration-api-tst.trailcount.io"
+    CA_URL = "https://registration-api-mtls.trailcount.io"
     
     response = requests.post(
         f"{CA_URL}/renew",
@@ -64,12 +64,12 @@ def renew_device(device: Device):
     return response
 
 def upload_trail_data(device: Device, trail_data):
-    CA_URL = "https://mtls.trailcount.io"
+    CA_URL = "https://device-api-mtls.trailcount.io"
     
     upload_request = {
         "name": device.device_name,
         "battery": trail_data["battery"],
-        "data": trail_data["timestamp_count"],
+        "data": trail_data["data"],
         "firmware_version": trail_data["firmware_version"],
         "rssi": trail_data["rssi"],
         "rsrp": trail_data["rsrp"],
@@ -94,18 +94,20 @@ def upload_trail_data(device: Device, trail_data):
 
 # temp, remove later
 if __name__=="__main__":
-    device = Device(8650321962, "2749454166", "certs/2749454166.pem")
+    device = Device(987654321, "mtls-device0001", "certs/mtls-device0001.pem")
 
     timestamp = get_time()
-    count = [{(timestamp-100): 50}, {(timestamp-50): 23}]
+    count = [{"timestamp": (timestamp-100), "count": 50}, {"timestamp": (timestamp-50), "count": 23}]
     trail_data = {
         "timestamp": timestamp,
         "battery": 99,
-        "timestamp_count": count,
         "firmware_version": "1.0.0",
         "rssi": -61,
         "rsrp": -97,
-        "rsrq": -7
+        "rsrq": -7,
+        "data": [
+            {"timestamp": get_time(), "count": 184}
+            ],
     }
     upload_trail_data(device, trail_data)
 
