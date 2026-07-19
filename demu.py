@@ -1,4 +1,3 @@
-# sys import will be replaced with argparse
 import argparse
 from command_interpreter import create_all_command_parsers, process_command
 
