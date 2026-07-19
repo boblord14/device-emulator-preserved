@@ -8,7 +8,7 @@ class List(Command):
 
     @staticmethod
     def get_help() -> str:
-        return "Returns a list of all device names. Fails if \'device.csv\' doesn't exist."
+        return "Returns a list of all device names. No list is made if \'device.csv\' doesn't exist."
     
     @staticmethod
     def get_arguments():
