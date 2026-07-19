@@ -1,5 +1,6 @@
 import csv
 from device import Device
+from os.path import exists as file_exists
 
 def header_is_valid(device_file_path: str = "device.csv") -> bool:
     """
@@ -86,6 +87,9 @@ def serial_number_is_unique(serial_number, device_file_path : str = "device.csv"
     Return:
         bool: Returns False if the serial number is being used by a device in the CSV file, True otherwise.
     """
+    if not file_exists(device_file_path):
+        return True
+    
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
         for row in file_reader:
@@ -104,6 +108,9 @@ def device_name_is_unique(device_name: str, device_file_path : str = "device.csv
     Return:
         bool: Returns False if the device name was found in the CSV file, True otherwise.
     """
+    if not file_exists(device_file_path):
+        return True
+
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
         for row in file_reader:
