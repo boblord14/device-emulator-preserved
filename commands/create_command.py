@@ -58,8 +58,8 @@ class Create(Command):
     
     @staticmethod
     def get_arguments():
-        arg1 = Argument("serial number", nargs='?', argtype=int)
-        arg2 = Argument("device name", nargs='?')
+        arg1 = Argument("--serial", argtype=int, dest="serial number")
+        arg2 = Argument("--name", dest="device name")
 
         return [arg1, arg2]
 
