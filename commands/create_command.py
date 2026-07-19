@@ -1,4 +1,5 @@
 from commands.command import Command
+from serialization.deserializer import serial_number_is_unique, device_name_is_unique
 from serialization.serializer import serialize_device
 from commands.argument import Argument
 import random
@@ -13,7 +14,12 @@ def _generate_serial_number() -> int:
     MIN_RANGE = 0
     MAX_RANGE = 9999999999
     random.seed()
-    return random.randrange(MIN_RANGE, MAX_RANGE)
+    serial_number = random.randrange(MIN_RANGE, MAX_RANGE)
+    
+    while not serial_number_is_unique(serial_number):
+        serial_number = random.randrange(MIN_RANGE, MAX_RANGE)
+    
+    return serial_number
 
 def _generate_device_name() -> str:
     """
@@ -26,9 +32,15 @@ def _generate_device_name() -> str:
     MAX_RANGE = 9999999999
     random.seed()
     number = random.randrange(MIN_RANGE, MAX_RANGE)
-
+    
     # pad the given number with 0s so it's always 10 characters long
-    return f"{number:010d}"
+    name = f"{number:010d}"
+
+    while not device_name_is_unique(name):
+        number = random.randrange(MIN_RANGE, MAX_RANGE)
+        name = f"{number:010d}"
+
+    return name
 
 class Create(Command):
     @staticmethod

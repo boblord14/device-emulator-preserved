@@ -74,3 +74,39 @@ def deserialize_device_names(device_file_path : str = "device.csv"):
             device_names.append(row["device_name"])
     
     return device_names
+
+def serial_number_is_unique(serial_number, device_file_path : str = "device.csv") -> bool:
+    """
+    Checks the device file to see if the given serial number is not already used.
+
+    Parameters:
+        serial_number: The serial number being checked for uniqueness.
+        device_file_path: The path of the device CSV file to pull the serial number from.
+
+    Return:
+        bool: Returns False if the serial number is being used by a device in the CSV file, True otherwise.
+    """
+    with open(device_file_path) as file:
+        file_reader = csv.DictReader(file)
+        for row in file_reader:
+            if row["serial_number"] == serial_number:
+                return False
+        return True
+
+def device_name_is_unique(device_name: str, device_file_path : str = "device.csv") -> bool:
+    """
+    Checks the device file to see if the given device name is not already used.
+
+    Parameters:
+        device_name: The name being checked for uniqueness.
+        device_file_path: The path of the device CSV file to pull the device names from.
+
+    Return:
+        bool: Returns False if the device name was found in the CSV file, True otherwise.
+    """
+    with open(device_file_path) as file:
+        file_reader = csv.DictReader(file)
+        for row in file_reader:
+            if row["device_name"] == device_name:
+                return False
+        return True
