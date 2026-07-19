@@ -3,3 +3,6 @@ device.csv
 
 # Python
 __pycache__
+
+# Local Certificates and Keys
+*.pem
