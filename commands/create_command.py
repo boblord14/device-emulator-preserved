@@ -58,7 +58,7 @@ class Create(Command):
         "If \'device.csv\' does not exist, it will be automatically " \
         "created and populated with the appropriate header. " \
         "If no serial number or device name is specified, a 10 digit one is made randomly. " \
-        "Device registration can be toggled with --no-register."
+        "Device registration can be suppressed with --no-register."
     
     @staticmethod
     def get_arguments():
