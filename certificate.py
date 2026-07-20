@@ -25,7 +25,7 @@ def generate_csr(device: Device, private_key):
 
     timestamp = get_time()
     plaintext = f"{device.device_name}:{timestamp}:{csr_pem}".encode()
-    valid_hmac = hmac.new(str(device.serial_number).encode(), plaintext, hashlib.sha512).hexdigest()
+    valid_hmac = hmac.new(device.serial_number.encode(), plaintext, hashlib.sha512).hexdigest()
 
     return {
             "device_name": device.device_name,
