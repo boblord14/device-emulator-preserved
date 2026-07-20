@@ -1,7 +1,7 @@
 from serialization.serializer import serialize_device
 class Device:
-    def  __init__(self, serial_number: int, device_name: str, cert_path: str):
-        self.serial_number: int = serial_number
+    def  __init__(self, serial_number: str, device_name: str, cert_path: str):
+        self.serial_number: str = serial_number
         self.device_name: str = device_name
         self.cert_path: str = cert_path
     

@@ -28,11 +28,7 @@ def _deserialize_row(row) -> Device:
     Return:
         Device: A device object corresponding to the input data.
     """
-    # serial number could not be converted to an integer
-    if not row["serial_number"].isdigit():
-        return None
-
-    serial_number = int(row["serial_number"])
+    serial_number = row["serial_number"]
     device_name = row["device_name"]
     cert_path = row["cert_path"]
 
@@ -76,7 +72,7 @@ def deserialize_device_names(device_file_path : str = "device.csv"):
     
     return device_names
 
-def serial_number_is_unique(serial_number, device_file_path : str = "device.csv") -> bool:
+def serial_number_is_unique(serial_number : str, device_file_path : str = "device.csv") -> bool:
     """
     Checks the device file to see if the given serial number is not already used.
 

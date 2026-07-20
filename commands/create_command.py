@@ -4,7 +4,7 @@ from serialization.serializer import serialize_device
 from commands.argument import Argument
 import random
 
-def _generate_serial_number() -> int:
+def _generate_serial_number() -> str:
     """
     Generates a random 10 digit integer to be used as a serial number.
 
@@ -19,7 +19,7 @@ def _generate_serial_number() -> int:
     while not serial_number_is_unique(serial_number):
         serial_number = random.randrange(MIN_RANGE, MAX_RANGE)
     
-    return serial_number
+    return str(serial_number)
 
 def _generate_device_name() -> str:
     """
@@ -58,7 +58,7 @@ class Create(Command):
     
     @staticmethod
     def get_arguments():
-        arg1 = Argument("--serial", argtype=int, dest="serial number")
+        arg1 = Argument("--serial", dest="serial number")
         arg2 = Argument("--name", dest="device name")
 
         return [arg1, arg2]
