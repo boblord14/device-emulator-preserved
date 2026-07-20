@@ -15,10 +15,18 @@ def _create_command_parser(subparsers, command: Command):
 
     if not arguments:
         return parser
-
-    for arg in arguments:
-        parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type, dest=arg.dest)
     
+    for arg in arguments:
+        if arg.dest:
+            if arg.action == "store_true":
+                parser.add_argument(arg.name, default=arg.default, dest=arg.dest, action=arg.action)
+            else:
+                parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type, dest=arg.dest, action=arg.action)
+        else:
+            if arg.action == "store_true":
+                parser.add_argument(arg.name, default=arg.default, type=arg.type, action=arg.action)
+            else:
+                parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type, action=arg.action)
     return parser
 
 def create_all_command_parsers(subparsers):

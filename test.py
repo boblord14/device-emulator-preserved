@@ -16,7 +16,7 @@ class TestDeviceEmulator(unittest.TestCase):
         if os.path.exists(DEVICE_PATH):
             os.remove(DEVICE_PATH)
         
-        self.assertTrue(c.execute({"command": "create", "serial number": "0", "device name": "0"}))
+        self.assertTrue(c.execute({"command": "create", "serial number": "0", "device name": "0", "no-register": True}))
         self.assertTrue(os.path.exists(DEVICE_PATH))
     
     def test_list_command(self):

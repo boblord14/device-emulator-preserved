@@ -58,14 +58,15 @@ class Create(Command):
         "If \'device.csv\' does not exist, it will be automatically " \
         "created and populated with the appropriate header. " \
         "If no serial number or device name is specified, a 10 digit one is made randomly. " \
-        "Device registration is not currently implemented but it will take place during this command."
+        "Device registration can be toggled with --no-register."
     
     @staticmethod
     def get_arguments():
         arg1 = Argument("--serial", dest="serial number")
         arg2 = Argument("--name", dest="device name")
+        arg3 = Argument("--no-register", dest="no register", action="store_true")
 
-        return [arg1, arg2]
+        return [arg1, arg2, arg3]
 
     def execute(self, args: dict) -> str:
         serial_number = args["serial number"]
@@ -78,7 +79,7 @@ class Create(Command):
 
         serial_is_successful = serialize_device(serial_number, device_name, ".")
 
-        if serial_is_successful:
+        if serial_is_successful and not args["no register"]:
             device = Device(serial_number, device_name, ".")
             private_key = ec.generate_private_key(ec.SECP256R1())
             response = register_device(device, private_key)
@@ -92,4 +93,5 @@ class Create(Command):
             else:
                 response.raise_for_status()
 
-        return f"Created and registered device {device_name}"
+            return f"Created and registered device {device_name}"
+        return f"Created device {device_name}"
