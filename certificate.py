@@ -75,7 +75,6 @@ def upload_trail_data(device: Device, trail_data):
         "rsrq": trail_data["rsrq"]
     }
 
-    print(upload_request)
 
     response = requests.put(
         f"{CA_URL}/devices",
@@ -83,48 +82,5 @@ def upload_trail_data(device: Device, trail_data):
         verify = DEFAULT_ROOT_CERT_PATH,
         cert = device.cert_path
     )
-    print(response)
-    print(response.status_code)
-    print(response.headers)
-    try:
-        print(response.json())
-    except ValueError as e:
-        print(e)
 
-# temp, remove later
-if __name__=="__main__":
-    device = Device(987654321, "mtls-device0001", "certs/mtls-device0001.pem")
-    # response = renew_device(device)
-    # print(response)
-    # print(response.status_code)
-    # print(response.headers)
-    # print(response.json())
-
-    timestamp = get_time()
-    count = [{"timestamp": (timestamp-100), "count": 50}, {"timestamp": (timestamp-50), "count": 23}]
-    trail_data = {
-        "timestamp": timestamp,
-        "battery": 99,
-        "firmware_version": "1.0.0",
-        "rssi": -61,
-        "rsrp": -97,
-        "rsrq": -7,
-        "data": [
-            {"timestamp": get_time(), "count": 184}
-            ],
-    }
-    upload_trail_data(device, trail_data)
-
-    # private_key = ec.generate_private_key(ec.SECP256R1())
-    # response = register_device(device, private_key)
-
-    # print(response)
-    # print(response.status_code)
-    # print(response.headers)
-    # print(response.json())
-
-    # if response.ok:
-    #     cert_file_path = f"certs/{device.device_name}.pem"
-    #     ser.serialize_cert(response.json()["certificate"], cert_file_path)
-    #     key_dump = private_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
-    #     ser.serialize_private_key(cert_file_path, key_dump)
+    return response
