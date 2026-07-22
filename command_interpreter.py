@@ -2,8 +2,9 @@ from commands.command import Command
 from commands.create_command import Create
 from commands.list_command import List
 from commands.upload import Upload
+from commands.connectivity_test import ConnectivityTest
 
-COMMANDS = [Create, List, Upload]
+COMMANDS = [Create, List, Upload, ConnectivityTest]
 
 def list_commands():
     command_names = [command.get_name() for command in COMMANDS]

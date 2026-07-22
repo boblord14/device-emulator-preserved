@@ -84,3 +84,24 @@ def upload_trail_data(device: Device, trail_data):
     )
 
     return response
+
+def test_connectivity(device: Device, device_data):
+    CA_URL = "https://device-api-mtls.trailcount.io"
+
+    upload_request = {
+        "name": device.device_name,
+        "firmware_version": device_data["firmware_version"],
+        "date_manufactured": device_data["date_manufactured"],
+    }
+
+    if "notes" in device_data:
+        upload_request["notes"] = device_data["notes"]
+
+    response = requests.post(
+            f"{CA_URL}/devices",
+            json = upload_request,
+            verify = DEFAULT_ROOT_CERT_PATH,
+            cert = (device.cert_path, device.pk_path)
+    )
+
+    return response
