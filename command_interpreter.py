@@ -40,4 +40,5 @@ def process_command(args) -> str:
             try:
                 return command_instance.execute(args)
             except Exception as e:
+                raise e
                 return f"{type(e).__name__}: {str(e)}"

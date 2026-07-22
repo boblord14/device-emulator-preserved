@@ -1,5 +1,5 @@
 from commands.command import Command
-from serialization.serializer import serialize_device, serialize_cert, serialize_private_key
+from serialization.serializer import serialize_device, serialize_private_key
 from serialization.deserializer import serial_number_is_unique, device_name_is_unique
 from commands.argument import Argument
 from device import Device
@@ -77,10 +77,10 @@ class Create(Command):
         if device_name == None:
             device_name = _generate_device_name()
 
-        serial_is_successful = serialize_device(serial_number, device_name, ".")
+        serial_is_successful = serialize_device(serial_number, device_name, ".", ".")
 
         if serial_is_successful and not args["no register"]:
-            device = Device(serial_number, device_name, ".")
+            device = Device(serial_number, device_name, ".", ".")
             private_key = ec.generate_private_key(ec.SECP256R1())
             response = register_device(device, private_key)
 
@@ -89,7 +89,7 @@ class Create(Command):
                 device.update_cert(cert)
 
                 key_dump = private_key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
-                serialize_private_key(device.cert_path, key_dump)
+                device.update_private_key(key_dump)
             else:
                 response.raise_for_status()
 

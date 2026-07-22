@@ -12,7 +12,7 @@ def header_is_valid(device_file_path: str = "device.csv") -> bool:
     Return:
         bool: True if the header matches expectations, False otherwise.
     """
-    expected_fieldnames = ["serial_number", "device_name", "cert_path"]
+    expected_fieldnames = ["serial_number", "device_name", "cert_path", "pk_path"]
     with open(device_file_path) as file:
         file_reader = csv.DictReader(file)
         fieldnames = file_reader.fieldnames
@@ -31,8 +31,9 @@ def _deserialize_row(row) -> Device:
     serial_number = row["serial_number"]
     device_name = row["device_name"]
     cert_path = row["cert_path"]
+    pk_path = row["pk_path"]
 
-    device = Device(serial_number, device_name, cert_path)
+    device = Device(serial_number, device_name, cert_path, pk_path)
 
     return device
 

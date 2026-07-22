@@ -57,7 +57,7 @@ def renew_device(device: Device):
             "device_name": device.device_name
         },
         verify = DEFAULT_ROOT_CERT_PATH,
-        cert = device.cert_path
+        cert = (device.cert_path, device.pk_path)
     )
 
     return response
@@ -80,7 +80,7 @@ def upload_trail_data(device: Device, trail_data):
         f"{CA_URL}/devices",
         json = upload_request,
         verify = DEFAULT_ROOT_CERT_PATH,
-        cert = device.cert_path
+        cert = (device.cert_path, device.pk_path)
     )
 
     return response
