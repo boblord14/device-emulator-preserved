@@ -37,7 +37,7 @@ def generate_csr(device: Device, private_key):
 def register_device(device: Device, private_key):
     #TODO make CA_URL configurable
     # Certificate Authority URL
-    CA_URL = "https://registration-api-mtls.trailcount.io"
+    CA_URL = "https://registration-api-trailblazers.trailcount.io"
     csr = generate_csr(device, private_key)
 
     response = requests.post(
@@ -49,7 +49,7 @@ def register_device(device: Device, private_key):
     return response
 
 def renew_device(device: Device):
-    CA_URL = "https://device-api-mtls.trailcount.io"
+    CA_URL = "https://device-api-trailblazers.trailcount.io"
     
     response = requests.post(
         f"{CA_URL}/renew",
@@ -63,7 +63,7 @@ def renew_device(device: Device):
     return response
 
 def upload_trail_data(device: Device, trail_data):
-    CA_URL = "https://device-api-mtls.trailcount.io"
+    CA_URL = "https://device-api-trailblazers.trailcount.io"
     
     upload_request = {
         "name": device.device_name,
@@ -86,7 +86,7 @@ def upload_trail_data(device: Device, trail_data):
     return response
 
 def test_connectivity(device: Device, device_data):
-    CA_URL = "https://device-api-mtls.trailcount.io"
+    CA_URL = "https://device-api-trailblazers.trailcount.io"
 
     upload_request = {
         "name": device.device_name,
