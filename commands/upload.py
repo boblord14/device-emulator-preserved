@@ -27,6 +27,9 @@ class Upload(Command):
 
     def execute(self, args: dict) -> str:
         device = deserialize_device(args["device name"])
+        if not device:
+            return f"Device \'{args["device name"]}\' not found in device file."
+        
         timestamp = get_time()
         
         with open(device.cert_path, "rb") as file:
