@@ -83,7 +83,7 @@ def update_device_cert(device_name: str, cert_file_path: str, device_file_path: 
 def update_device_key(device_name: str, pk_file_path: str, device_file_path: str = "device.csv"):
     _update_field(device_name, fieldname="pk_path", value=pk_file_path, device_file_path=device_file_path)
 
-def serialize_private_key(file_path: str, private_key) -> bool:
+def serialize_private_key(private_key, file_path: str) -> bool:
     with open(file_path, "wb") as file:
         file.write(private_key)
     

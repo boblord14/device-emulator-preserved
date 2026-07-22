@@ -21,4 +21,4 @@ class Device:
         key_is_serialized = serialize_private_key(private_key, pk_path)
         if key_is_serialized:
             self.pk_path = pk_path
-            update_device_key(self.pk_path)
+            update_device_key(self.device_name, self.pk_path)
