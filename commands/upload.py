@@ -5,6 +5,7 @@ from serialization.serializer import serialize_cert
 from time_retrieval import get_time
 from certificate import register_device, renew_device, upload_trail_data
 from cryptography.x509 import load_pem_x509_certificate
+from cryptography.hazmat.primitives.serialization import load_pem_private_key
 import json
 
 class Upload(Command):
@@ -39,14 +40,20 @@ class Upload(Command):
             pem_end = int(pem.not_valid_after_utc.timestamp())
 
             if args["force reregister"] or timestamp >= pem_end:
-                response = register_device(device)
+                private_key = None
+                with open(device.pk_path, "rb") as keyfile:
+                    private_key = load_pem_private_key(keyfile.read(), password=None)
+                response = register_device(device, private_key)
                 if response.status_code < 200 or response.status_code >= 300:
                     return f"Issue when attempting to reregister device: \'{response.text}\'"
                 serialize_cert(response.json()["certificate"], device.cert_path)
             elif args["force renew"] or (timestamp - pem_start) / (pem_end - pem_start) >= 2/3:
                 response = renew_device(device)
                 if response.status_code >= 200 or response.status_code < 300:
-                    serialize_cert(response.json()["certificate"], device.cert_path)
+                    if "certificate" not in response.json():
+                        print(f"Certificate not found in returned json: {response.text}")
+                    else:
+                        serialize_cert(response.json()["certificate"], device.cert_path)
         
         trail_data = None
         with open(args["trail data json path"]) as file:
