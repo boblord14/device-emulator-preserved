@@ -28,4 +28,8 @@ class ConnectivityTest(Command):
         with open(args["device data json path"]) as file:
             device_data = json.load(file)
 
-        test_connectivity(device, device_data)
+        response = test_connectivity(device, device_data)
+        if response.ok:
+            return f"Completed connectivity test {response.text}"
+        else:
+            return f"Issue with connectivity {response.text}"
