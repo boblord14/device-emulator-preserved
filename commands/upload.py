@@ -20,8 +20,10 @@ class Upload(Command):
     def get_arguments():
         arg1 = Argument("device name")
         arg2 = Argument("trail data json path")
+        arg3 = Argument("--force-renew", dest="force renew",  action="store_true")
+        arg4 = Argument("--force-reregister", dest="force reregister", action="store_true")
 
-        return [arg1, arg2]
+        return [arg1, arg2, arg3, arg4]
 
     def execute(self, args: dict) -> str:
         device = deserialize_device(args["device name"])
@@ -29,12 +31,16 @@ class Upload(Command):
         
         with open(device.cert_path, "rb") as file:
             pem = load_pem_x509_certificate(file.read())
-            if timestamp >= int(pem.not_valid_after_utc.timestamp()):
+
+            pem_start = int(pem.not_valid_before_utc.timestamp())
+            pem_end = int(pem.not_valid_after_utc.timestamp())
+
+            if args["force reregister"] or timestamp >= pem_end:
                 response = register_device(device)
                 if response.status_code < 200 or response.status_code >= 300:
                     return f"Issue when attempting to reregister device: \'{response.text}\'"
                 serialize_cert(response.json()["certificate"], device.cert_path)
-            elif (timestamp - int(pem.not_valid_before_utc.timestamp())) / (int(pem.not_valid_after_utc.timestamp()) - int(pem.not_valid_before_utc.timestamp())) >= 2/3:
+            elif args["force renew"] or (timestamp - pem_start) / (pem_end - pem_start) >= 2/3:
                 response = renew_device(device)
                 if response.status_code >= 200 or response.status_code < 300:
                     serialize_cert(response.json()["certificate"], device.cert_path)
