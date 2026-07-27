@@ -12,11 +12,9 @@ def _create_command_parser(subparsers, command: Command):
     parser = subparsers.add_parser(command.get_name(), help=command.get_help())
     arguments = command.get_arguments()
 
-    if not arguments:
-        return parser
-
-    for arg in arguments:
-        parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type, dest=arg.dest)
+    if arguments:
+        for arg in arguments:
+            parser.add_argument(arg.name, nargs=arg.nargs, default=arg.default, type=arg.type, dest=arg.dest)
     
     return parser
 
