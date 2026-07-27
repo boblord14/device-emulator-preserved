@@ -2,10 +2,11 @@ from commands.command import Command
 from commands.create_command import Create
 from commands.list_command import List
 
-COMMANDS = [Create, List]
+COMMAND_LIST = [Create, List]
+COMMAND_DICT = {command.get_name(): command for command in COMMANDLIST}
 
 def list_commands():
-    command_names = [command.get_name() for command in COMMANDS]
+    command_names = [command.get_name() for command in COMMANDLIST]
     return command_names
 
 def _create_command_parser(subparsers, command: Command):
@@ -19,14 +20,18 @@ def _create_command_parser(subparsers, command: Command):
     return parser
 
 def create_all_command_parsers(subparsers):
-    parser = [_create_command_parser(subparsers, command) for command in COMMANDS]
+    parser = [_create_command_parser(subparsers, command) for command in COMMANDLIST]
     return parser
 
-def process_command(args) -> str:
-    for command in COMMANDS:
-        if args["command"] == command.get_name():
-            command_instance = command()
-            try:
-                return command_instance.execute(args)
-            except Exception as e:
-                return f"{type(e).__name__}: {str(e)}"
+def process_command(args: dict) -> str:
+    if not "command" in args:
+        raise(Exception(f"A key value pair with \'command\' as the key and the name of a valid command as the value is needed in args."))
+    if args["command"] in COMMANDDICT:
+        command = COMMANDDICT[args["command"]]
+        command_instance = command()
+        try:
+            return command_instance.execute(args)
+        except Exception as e:
+            return f"{type(e).__name__}: {str(e)}"
+    else:
+        raise(Exception(f"Command \'{args["command"]}\' not found"))
