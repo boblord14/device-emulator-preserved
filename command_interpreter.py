@@ -3,10 +3,10 @@ from commands.create_command import Create
 from commands.list_command import List
 
 COMMAND_LIST = [Create, List]
-COMMAND_DICT = {command.get_name(): command for command in COMMANDLIST}
+COMMAND_DICT = {command.get_name(): command for command in COMMAND_LIST}
 
 def list_commands():
-    command_names = [command.get_name() for command in COMMANDLIST]
+    command_names = [command.get_name() for command in COMMAND_LIST]
     return command_names
 
 def _create_command_parser(subparsers, command: Command):
@@ -20,14 +20,14 @@ def _create_command_parser(subparsers, command: Command):
     return parser
 
 def create_all_command_parsers(subparsers):
-    parser = [_create_command_parser(subparsers, command) for command in COMMANDLIST]
+    parser = [_create_command_parser(subparsers, command) for command in COMMAND_LIST]
     return parser
 
 def process_command(args: dict) -> str:
     if not "command" in args:
         raise(Exception(f"A key value pair with \'command\' as the key and the name of a valid command as the value is needed in args."))
-    if args["command"] in COMMANDDICT:
-        command = COMMANDDICT[args["command"]]
+    if args["command"] in COMMAND_DICT:
+        command = COMMAND_DICT[args["command"]]
         command_instance = command()
         try:
             return command_instance.execute(args)
