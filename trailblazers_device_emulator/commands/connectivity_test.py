@@ -1,7 +1,7 @@
-from commands.command import Command
-from commands.argument import Argument
-from serialization.deserializer import deserialize_device
-from certificate import test_connectivity
+from trailblazers_device_emulator.commands.command import Command
+from trailblazers_device_emulator.commands.argument import Argument
+from trailblazers_device_emulator.serialization.deserializer import deserialize_device
+from trailblazers_device_emulator.certificate import test_connectivity
 import json
 
 class ConnectivityTest(Command):

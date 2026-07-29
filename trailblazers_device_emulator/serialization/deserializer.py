@@ -1,5 +1,5 @@
 import csv
-from device import Device
+from trailblazers_device_emulator.device import Device
 from os.path import exists as file_exists
 
 def header_is_valid(device_file_path: str = "device.csv") -> bool:

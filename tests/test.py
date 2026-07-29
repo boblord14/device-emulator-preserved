@@ -1,6 +1,6 @@
 import unittest
-import commands.create_command as create_command
-import commands.list_command as list_command
+import trailblazers_device_emulator.commands.create_command as create_command
+import trailblazers_device_emulator.commands.list_command as list_command
 import os
 
 class TestDeviceEmulator(unittest.TestCase):

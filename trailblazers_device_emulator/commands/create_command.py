@@ -1,9 +1,9 @@
-from commands.command import Command
-from serialization.serializer import serialize_device, serialize_private_key
-from serialization.deserializer import serial_number_is_unique, device_name_is_unique
-from commands.argument import Argument
-from device import Device
-from certificate import register_device
+from trailblazers_device_emulator.commands.command import Command
+from trailblazers_device_emulator.serialization.serializer import serialize_device, serialize_private_key
+from trailblazers_device_emulator.serialization.deserializer import serial_number_is_unique, device_name_is_unique
+from trailblazers_device_emulator.commands.argument import Argument
+from trailblazers_device_emulator.device import Device
+from trailblazers_device_emulator.certificate import register_device
 import random
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import serialization

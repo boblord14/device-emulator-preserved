@@ -1,5 +1,5 @@
-from commands.command import Command
-from serialization.deserializer import deserialize_device_names, header_is_valid
+from trailblazers_device_emulator.commands.command import Command
+from trailblazers_device_emulator.serialization.deserializer import deserialize_device_names, header_is_valid
 
 class List(Command):
     @staticmethod

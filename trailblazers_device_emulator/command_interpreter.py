@@ -1,8 +1,8 @@
-from commands.command import Command
-from commands.create_command import Create
-from commands.list_command import List
-from commands.upload import Upload
-from commands.connectivity_test import ConnectivityTest
+from trailblazers_device_emulator.commands.command import Command
+from trailblazers_device_emulator.commands.create_command import Create
+from trailblazers_device_emulator.commands.list_command import List
+from trailblazers_device_emulator.commands.upload import Upload
+from trailblazers_device_emulator.commands.connectivity_test import ConnectivityTest
 
 COMMANDS = [Create, List, Upload, ConnectivityTest]
 

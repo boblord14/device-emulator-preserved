@@ -1,5 +1,5 @@
-from time_retrieval import get_time
-from device import Device
+from trailblazers_device_emulator.time_retrieval import get_time
+from trailblazers_device_emulator.device import Device
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography import x509
@@ -7,7 +7,7 @@ from cryptography.x509.oid import NameOID
 import requests
 import hmac
 import hashlib
-import serialization.serializer as ser
+import trailblazers_device_emulator.serialization.serializer as ser
 
 DEFAULT_ROOT_CERT_PATH = "certs/device_aws_root_cert.pem"
 

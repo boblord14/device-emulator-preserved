@@ -1,4 +1,4 @@
-from serialization.serializer import serialize_device, serialize_cert, update_device_cert, serialize_private_key, update_device_key
+from trailblazers_device_emulator.serialization.serializer import serialize_device, serialize_cert, update_device_cert, serialize_private_key, update_device_key
 class Device:
     def  __init__(self, serial_number: str, device_name: str, cert_path: str, pk_path: str):
         self.serial_number: str = serial_number

@@ -1,7 +1,7 @@
 import argparse
-from command_interpreter import create_all_command_parsers, process_command
+from trailblazers_device_emulator.command_interpreter import create_all_command_parsers, process_command
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         prog="Device Emulator",
         description="Provides an interface to emulate counter devices for the sake of testing."
@@ -15,3 +15,6 @@ if __name__ == "__main__":
         print(process_command(vars(args)))
     else:
         parser.print_help()
+
+if __name__ == "__main__":
+    main()

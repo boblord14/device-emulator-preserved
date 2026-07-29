@@ -1,9 +1,9 @@
-from commands.command import Command
-from commands.argument import Argument
-from serialization.deserializer import deserialize_device
-from serialization.serializer import serialize_cert
-from time_retrieval import get_time
-from certificate import register_device, renew_device, upload_trail_data
+from trailblazers_device_emulator.commands.command import Command
+from trailblazers_device_emulator.commands.argument import Argument
+from trailblazers_device_emulator.serialization.deserializer import deserialize_device
+from trailblazers_device_emulator.serialization.serializer import serialize_cert
+from trailblazers_device_emulator.time_retrieval import get_time
+from trailblazers_device_emulator.certificate import register_device, renew_device, upload_trail_data
 from cryptography.x509 import load_pem_x509_certificate
 from cryptography.hazmat.primitives.serialization import load_pem_private_key
 import json
