@@ -3,8 +3,10 @@ from commands.create_command import Create
 from commands.list_command import List
 from commands.upload import Upload
 from commands.connectivity_test import ConnectivityTest
+from commands.renew import Renew
+from commands.reregister import Reregister
 
-COMMAND_LIST = [Create, List, Upload, ConnectivityTest]
+COMMAND_LIST = [Create, List, Upload, ConnectivityTest, Renew, Reregister]
 COMMAND_DICT = {command.get_name(): command for command in COMMAND_LIST}
 
 def list_commands():
