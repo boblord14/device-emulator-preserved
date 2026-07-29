@@ -23,8 +23,9 @@ class Upload(Command):
         arg2 = Argument("trail data json path")
         arg3 = Argument("--force-renew", dest="force renew",  action="store_true")
         arg4 = Argument("--force-reregister", dest="force reregister", action="store_true")
+        arg5 = Argument("--expiration", dest="expiration")
 
-        return [arg1, arg2, arg3, arg4]
+        return [arg1, arg2, arg3, arg4, arg5]
 
     def execute(self, args: dict) -> str:
         device = deserialize_device(args["device name"])

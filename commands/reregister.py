@@ -17,8 +17,9 @@ class Reregister(Command):
     @staticmethod
     def get_arguments():
         arg1 = Argument("device name")
+        arg2 = Argument("--expiration", dest="expiration")
 
-        return [arg1]
+        return [arg1, arg2]
 
     def execute(self, args: dict) -> str:
         device = deserialize_device(args["device name"])

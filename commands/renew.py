@@ -16,9 +16,9 @@ class Renew(Command):
     @staticmethod
     def get_arguments():
         arg1 = Argument("device name")
-        arg3 = Argument("--expiration", dest="force renew",  action="store_true")
+        arg2 = Argument("--expiration", dest="expiration")
 
-        return [arg1]
+        return [arg1, arg2]
 
     def execute(self, args: dict) -> str:
         device = deserialize_device(args["device name"])
