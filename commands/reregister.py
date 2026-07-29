@@ -29,7 +29,7 @@ class Reregister(Command):
         private_key = None
         with open(device.pk_path, "rb") as keyfile:
             private_key = load_pem_private_key(keyfile.read(), password=None)
-        response = register_device(device, private_key)
+        response = register_device(device, private_key, args["expiration"])
         if not response.ok:
             return f"Issue when attempting to reregister device: \'{response.text}\'"
         if "certificate" not in response.json():

@@ -34,11 +34,13 @@ def generate_csr(device: Device, private_key):
             "hmac": valid_hmac
     }
 
-def register_device(device: Device, private_key):
+def register_device(device: Device, private_key, expiration_date: str = None):
     #TODO make CA_URL configurable
     # Certificate Authority URL
     CA_URL = "https://registration-api-trailblazers.trailcount.io"
     csr = generate_csr(device, private_key)
+    if expiration_date:
+        csr["expiration"] = expiration_date
 
     response = requests.post(
         f"{CA_URL}/register_device",
@@ -48,14 +50,19 @@ def register_device(device: Device, private_key):
 
     return response
 
-def renew_device(device: Device):
+def renew_device(device: Device, expiration_date=None):
     CA_URL = "https://device-api-trailblazers.trailcount.io"
+
+    renew_request = {
+            "device_name": device.device_name
+    }
     
+    if expiration_date:
+        renew_request["expiration"] = expiration_date
+
     response = requests.post(
         f"{CA_URL}/renew",
-        json = {
-            "device_name": device.device_name
-        },
+        json = renew_request,
         verify = DEFAULT_ROOT_CERT_PATH,
         cert = (device.cert_path, device.pk_path)
     )

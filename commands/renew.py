@@ -25,7 +25,7 @@ class Renew(Command):
         if not device:
             return f"Device \'{args["device name"]}\' not found in device file."
         
-        response = renew_device(device)
+        response = renew_device(device, args["expiration"])
         if response.status_code >= 200 or response.status_code < 300:
             if "certificate" not in response.json():
                 print(f"Certificate not found in returned json: {response.text}")
