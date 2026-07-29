@@ -1,0 +1,20 @@
+[build-system]
+requires = ["pdm-backend >= 2.4.0"]
+build-backend = "pdm.backend"
+
+[project]
+name = "Trailblazers-Device-Emulator"
+version = "0.1.0"
+description = "Device emulator used by Trailblazers team for testing."
+authors = [
+    {name = "Lucas",email = "72262822+LucasFrench1@users.noreply.github.com"},
+]
+dependencies = [
+    "cryptography>=49.0.0"
+]
+requires-python = "==3.14.*"
+readme = "README.md"
+# should we pick a license? for MIT license it's: license = {text = "MIT"}
+
+[tool.pdm]
+distribution = false

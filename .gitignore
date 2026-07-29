@@ -9,3 +9,6 @@ __pycache__
 
 # JSON data
 *.json
+
+# PDM
+.pdm-python
