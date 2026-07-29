@@ -10,11 +10,12 @@ authors = [
     {name = "Lucas",email = "72262822+LucasFrench1@users.noreply.github.com"},
 ]
 dependencies = [
-    "cryptography>=49.0.0"
+    "cryptography>=49.0.0",
+    "requests>=2.32.5
 ]
 requires-python = "==3.14.*"
 readme = "README.md"
 # should we pick a license? for MIT license it's: license = {text = "MIT"}
 
 [tool.pdm]
-distribution = false
+distribution = true
