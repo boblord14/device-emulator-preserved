@@ -16,7 +16,6 @@ class Renew(Command):
     @staticmethod
     def get_arguments():
         arg1 = Argument("device name")
-        arg3 = Argument("--expiration", dest="force renew",  action="store_true")
 
         return [arg1]
 
